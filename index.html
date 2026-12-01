@@ -9,15 +9,13 @@
   body {
     margin: 0; min-height: 100vh; color: #333;
     font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
-    background: linear-gradient(180deg, #8ec9e8 0%, #cdeffd 35%, #fdf6d8 75%, #e9f6d8 100%);
+    background: linear-gradient(180deg, #a8d4f0 0%, #d8eefb 40%, #fdf6d8 78%, #e9f6d8 100%);
     background-attachment: fixed;
   }
-  /* 空の飾り */
-  .sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-  .sky .cloud { position: absolute; opacity: .9; animation: drift 9s ease-in-out infinite alternate; }
-  .sky .bird { position: absolute; left: -10%; animation: fly 28s linear infinite; }
-  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(24px); } }
-  @keyframes fly { from { transform: translate(0,0); } 50% { transform: translate(60vw,-14px); } to { transform: translate(120vw,4px); } }
+  /* 季節の粒子（雪）: 実物は月替わりの写真背景＋季節の粒子です */
+  .snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  .snow span { position: absolute; top: -4%; color: #fff; opacity: .85; animation: fall linear infinite; text-shadow: 0 0 4px rgba(255,255,255,.9); }
+  @keyframes fall { from { transform: translate(0,-4vh); } to { transform: translate(-30px, 106vh); } }
 
   .wrap { position: relative; max-width: 560px; margin: 0 auto; padding: 26px 16px 44px; text-align: center; }
   .logo-badge {
@@ -34,6 +32,7 @@
   }
   .sub { font-size: 16px; color: #4a6b4a; margin: 10px 0 6px; }
   .kids { font-size: 15px; color: #7a6a53; margin: 0 0 8px; }
+  .photo-note { font-size: 13px; color: #7a8a7a; margin: 0 0 4px; }
 
   /* メニューカード（鳥の羽色イメージ） */
   .menu-btn {
@@ -46,10 +45,20 @@
   .menu-btn .small { display: block; font-size: 14px; font-weight: normal; margin-top: 4px; opacity: .92; }
   .m-home     { background: linear-gradient(180deg, #3cb371, #2e9e5b); }
   .m-message  { background: linear-gradient(180deg, #93c94e, #6da544); }                                  /* メジロの緑 */
+  .m-yotei    { background: linear-gradient(180deg, #f2a541, #dd8a1d); }
+  .m-tenki    { background: linear-gradient(180deg, #4aa8e0, #2b7bbb); }
+  .m-books    { background: linear-gradient(180deg, #b07cc6, #8e44ad); }
   .m-drills   { background: linear-gradient(180deg, #25a7dd, #1273ad); border-bottom: 7px solid #f07d1a; } /* カワセミの青＋橙 */
-  .m-play     { background: linear-gradient(180deg, #a55eea, #8e44ad); }
   .m-bird     { background: linear-gradient(180deg, #bd8a52, #96682f); }                                  /* スズメの茶 */
+  .m-radio    { background: linear-gradient(180deg, #e05a4e, #c0392b); }
+  .m-podcast  { background: linear-gradient(180deg, #7d5ba6, #5e4085); }
+  .m-wallet   { background: linear-gradient(180deg, #e8b93c, #c99612); }
+  .m-tsuki    { background: linear-gradient(180deg, #5b6abf, #3d4a94); }
   .m-kansatsu { background: linear-gradient(180deg, #43a35f, #2e7d4f); }
+  .m-trail    { background: linear-gradient(180deg, #d2691e, #a34e12); }
+  .m-recipe   { background: linear-gradient(180deg, #e2703a, #c2531f); }
+  .m-play     { background: linear-gradient(180deg, #a55eea, #8e44ad); }
+  .m-help     { background: linear-gradient(180deg, #e03131, #b31b1b); border: 3px solid #f5c542; }       /* アカショウビンの赤＋金枠 */
 
   /* デモパネル */
   .panel {
@@ -80,6 +89,60 @@
   }
   .memo .from { font-size: 13px; color: #8a5a1d; font-weight: bold; }
 
+  /* よてい */
+  .work-card {
+    background: #fdf6d8; border: 2px solid #e8cf7a; border-radius: 12px;
+    padding: 10px 14px; text-align: center; margin-bottom: 10px;
+  }
+  .work-card .q2 { font-size: 14px; color: #8a5a1d; font-weight: bold; }
+  .work-card .a2 { font-size: 21px; font-weight: bold; color: #5a4632; margin-top: 2px; }
+  .ev {
+    display: flex; align-items: baseline; gap: 8px;
+    background: #f4f8ff; border-radius: 10px; padding: 8px 12px; margin-top: 6px;
+    font-size: 15px;
+  }
+  .ev .time { font-weight: bold; color: #2b7bbb; white-space: nowrap; }
+  .ev .who { margin-left: auto; font-size: 12px; font-weight: bold; color: #fff; background: #f2a541; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .ev .who.mama { background: #93c94e; }
+  .day-label { font-size: 14px; font-weight: bold; color: #5a4632; margin: 12px 0 2px; }
+
+  /* おてんき */
+  .wx-today {
+    display: flex; align-items: center; gap: 14px;
+    background: #eaf5fd; border-radius: 12px; padding: 12px 16px;
+  }
+  .wx-today .icon { font-size: 44px; }
+  .wx-today .temp { font-size: 24px; font-weight: bold; }
+  .wx-today .desc { font-size: 14px; color: #555; }
+  .wx-table-wrap { overflow-x: auto; margin-top: 12px; }
+  table.wx { border-collapse: collapse; width: 100%; font-size: 14px; text-align: center; }
+  table.wx th, table.wx td { border: 1px solid #d5e4f0; padding: 6px 4px; white-space: nowrap; }
+  table.wx th { background: #eaf5fd; }
+  table.wx .hl { background: #fff3b0; }
+  .radar {
+    margin-top: 12px; height: 130px; border-radius: 12px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 62% 45%, rgba(224,49,49,.75) 0 12px, rgba(242,165,65,.8) 13px 26px, rgba(88,179,104,.75) 27px 48px, transparent 49px),
+      radial-gradient(circle at 30% 70%, rgba(88,179,104,.6) 0 20px, transparent 21px),
+      linear-gradient(135deg, #eef4ea, #dde8f5);
+    border: 2px solid #c9d8e8;
+  }
+  .radar .pin { position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%); font-size: 20px; }
+  .radar .cap { position: absolute; left: 8px; bottom: 6px; font-size: 12px; color: #335; background: rgba(255,255,255,.75); padding: 1px 8px; border-radius: 999px; }
+
+  /* どくしょ */
+  .shelf { margin-top: 10px; }
+  .shelf .shelf-name { font-size: 14px; font-weight: bold; color: #5a4632; }
+  .book-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .book-chip {
+    background: #f3eafd; border: 2px solid #c9a7eb; border-radius: 10px;
+    padding: 6px 12px; font-size: 14px; font-weight: bold; color: #5b3a8c;
+  }
+  .marathon { background: #eef7ee; border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
+  .marathon .route { font-size: 13px; color: #4a6b4a; line-height: 1.7; }
+  .mbar { background: #e0e0e0; border-radius: 999px; height: 18px; overflow: hidden; margin-top: 6px; }
+  .mbar > div { background: linear-gradient(90deg, #43a35f, #2e7d4f); height: 100%; }
+
   /* ドリル */
   .q { background: #fdf6d8; border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
   .q .qtitle { font-size: 13px; font-weight: bold; color: #8a5a1d; }
@@ -95,17 +158,7 @@
   .explain { display: none; font-size: 14px; color: #4a6b4a; margin-top: 8px; line-height: 1.6; }
   .explain.show { display: block; }
 
-  /* あそびコーナー */
-  .game-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .game-chip {
-    background: #efe6fb; border: 2px solid #c9a7eb; border-radius: 999px;
-    padding: 6px 14px; font-size: 15px; font-weight: bold; color: #5b3a8c;
-  }
-  .timebar { background: #e8e8e8; border-radius: 999px; height: 20px; overflow: hidden; margin-top: 6px; }
-  .timebar > div { background: linear-gradient(90deg, #a55eea, #8e44ad); height: 100%; width: 62%; }
-  .time-label { font-size: 14px; color: #666; margin-top: 4px; }
-
-  /* バード */
+  /* バード・おさいふ */
   .balance-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .balance {
     border-radius: 14px; padding: 12px; text-align: center; color: #fff;
@@ -114,6 +167,20 @@
   .balance .num { font-size: 30px; }
   .balance .unit { font-size: 14px; }
   .task-list { margin: 8px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.9; }
+
+  /* ラジオ・ポッドキャスト */
+  .prog {
+    display: flex; align-items: center; gap: 10px;
+    background: #fdf0ef; border-radius: 10px; padding: 8px 12px; margin-top: 6px; font-size: 15px;
+  }
+  .prog .play { font-size: 18px; }
+  .prog .len { margin-left: auto; font-size: 12px; color: #888; white-space: nowrap; }
+  .prog.pod { background: #f3eafd; }
+
+  /* つき */
+  .moon { text-align: center; }
+  .moon .face { font-size: 56px; }
+  .moon .age { font-size: 18px; font-weight: bold; margin-top: 4px; }
 
   /* かんさつ記録 */
   .obs {
@@ -124,25 +191,46 @@
   .obs .name { font-size: 17px; font-weight: bold; }
   .obs .meta { font-size: 13px; color: #666; }
 
+  /* トレラン・レシピ */
+  .race {
+    background: #fdf3e7; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 15px;
+  }
+  .race .rname { font-weight: bold; }
+  .race .rmeta { font-size: 13px; color: #666; }
+  .recipe-card { background: #fff8e7; border-radius: 12px; padding: 12px 14px; }
+  .recipe-card .dish { font-size: 18px; font-weight: bold; }
+  .recipe-card ol { margin: 8px 0 0; padding-left: 22px; font-size: 15px; line-height: 1.9; }
+
+  /* あそびコーナー */
+  .game-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .game-chip {
+    background: #efe6fb; border: 2px solid #c9a7eb; border-radius: 999px;
+    padding: 6px 14px; font-size: 15px; font-weight: bold; color: #5b3a8c;
+  }
+  .timebar { background: #e8e8e8; border-radius: 999px; height: 20px; overflow: hidden; margin-top: 6px; }
+  .timebar > div { background: linear-gradient(90deg, #a55eea, #8e44ad); height: 100%; width: 62%; }
+  .time-label { font-size: 14px; color: #666; margin-top: 4px; }
+
   footer { margin-top: 28px; font-size: 13px; color: #4a6b4a; line-height: 1.8; }
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true">
-  <span style="position:absolute;top:3%;right:5%;font-size:30px;">☀️</span>
-  <span class="cloud" style="top:6%;left:8%;font-size:30px;">☁️</span>
-  <span class="cloud" style="top:14%;right:14%;font-size:23px;animation-duration:12s;">☁️</span>
-  <span class="cloud" style="top:27%;left:4%;font-size:21px;animation-duration:14s;">☁️</span>
-  <span class="bird" style="top:9%;font-size:22px;">🐦</span>
-  <span class="bird" style="top:19%;font-size:17px;animation-duration:34s;animation-delay:-12s;">🐦</span>
+<div class="snow" aria-hidden="true">
+  <span style="left:6%;font-size:14px;animation-duration:11s;">❄</span>
+  <span style="left:22%;font-size:10px;animation-duration:14s;animation-delay:-4s;">❄</span>
+  <span style="left:41%;font-size:16px;animation-duration:12s;animation-delay:-7s;">❄</span>
+  <span style="left:63%;font-size:11px;animation-duration:15s;animation-delay:-2s;">❄</span>
+  <span style="left:79%;font-size:15px;animation-duration:11s;animation-delay:-9s;">❄</span>
+  <span style="left:92%;font-size:10px;animation-duration:13s;animation-delay:-5s;">❄</span>
 </div>
 
 <div class="wrap">
   <div class="logo-badge">🐦</div>
   <h1>ただいま</h1>
   <div><span class="sample-badge">サンプル</span></div>
-  <p class="sub">かえってきたら、まず ここを ひらく。<br>家族のための ホームアプリです。</p>
+  <p class="sub">♪ かえってきたら ただいま、ただいまに きめた<br>家族のための ホームアプリです。</p>
   <p class="kids">登場する子ども：たろう（小4）・はなこ（小1）※架空の人物です</p>
+  <p class="photo-note">※実物の背景は、月替わりの季節の写真です（このサンプルでは色で表現しています）</p>
 
   <!-- ただいまカード -->
   <button class="menu-btn m-home" onclick="togglePanel('p-home')">🏠 ただいま！
@@ -150,7 +238,7 @@
   </button>
   <div class="panel" id="p-home">
     <h2>🏠 ただいまカード</h2>
-    <p>家に帰ったら、自分の名前のボタンを押して「ただいま」を知らせます。</p>
+    <p>家に帰ったら、自分の名前を選んで「ただいま」を知らせます。実物では暗証番号を入れてから押すので、ほかの人が間違って押すことはありません。</p>
     <div class="home-btns">
       <button class="home-btn hb-a" onclick="sayHome('たろう')">たろう<br>ただいま！</button>
       <button class="home-btn hb-b" onclick="sayHome('はなこ')">はなこ<br>ただいま！</button>
@@ -168,7 +256,79 @@
       <span class="from">ママより</span><br>
       今日は 16時ごろ 帰ります。おやつは 冷蔵庫に プリンが あるよ。宿題を 先に すませておいてね。
     </div>
-    <p>子どもは「へんじ」ボタンで 返事を 送ることも できます。</p>
+    <p>子どもは「へんじ」で返事を送れます。予定にない「おねがい」を送ると、おうちの人に承認の連絡が届いて、OKが出るまで「できない」表示になります。</p>
+  </div>
+
+  <!-- きょうの よてい -->
+  <button class="menu-btn m-yotei" onclick="togglePanel('p-yotei')">📅 きょうの よてい
+    <span class="small">家族の予定と、お父さんの仕事ばしょ</span>
+  </button>
+  <div class="panel" id="p-yotei">
+    <h2>📅 きょうの よてい</h2>
+    <div class="work-card">
+      <div class="q2">👨 お父さんは きょう どこで おしごと？</div>
+      <div class="a2">とうきょうで おしごと 🚅</div>
+    </div>
+    <p>家族のカレンダーから、今日と明日の予定を子ども向けに表示します。お父さんの予定（新幹線の予約）から「東京で仕事／出張／テレワーク／お休み」を自動で判定します。月の予定が見られるカレンダー（日曜日はじまり）もあります。</p>
+    <p class="day-label">きょう</p>
+    <div class="ev"><span class="time">7:45〜8:42</span><span>ひかり○○号 静岡→東京</span><span class="who">お父さん</span></div>
+    <div class="ev"><span class="time">16:45〜17:30</span><span>🧮 そろばん</span><span class="who mama">ママ</span></div>
+    <p class="day-label">あした</p>
+    <div class="ev"><span class="time">10:00〜12:00</span><span>🏫 こども寄席</span><span class="who mama">ママ</span></div>
+    <div class="ev"><span class="time">しゅうじつ</span><span>🏃 トレイルラン大会</span><span class="who">家族</span></div>
+  </div>
+
+  <!-- おてんき -->
+  <button class="menu-btn m-tenki" onclick="togglePanel('p-tenki')">🌤️ おてんき
+    <span class="small">時間ごとの予報と 雨雲レーダー</span>
+  </button>
+  <div class="panel" id="p-tenki">
+    <h2>🌤️ おてんき（静岡市）</h2>
+    <div class="wx-today">
+      <div class="icon">☀️</div>
+      <div>
+        <div class="temp">13℃ / 4℃</div>
+        <div class="desc">晴れのち曇り・降水確率 20%</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;">きょうの時間予報（学校帰りの 15〜18時は 黄色）</p>
+    <div class="wx-table-wrap">
+      <table class="wx">
+        <tr><th>時刻</th><th>12時</th><th>13時</th><th>14時</th><th class="hl">15時</th><th class="hl">16時</th><th class="hl">17時</th><th class="hl">18時</th></tr>
+        <tr><td>天気</td><td>☀️</td><td>☀️</td><td>☁️</td><td class="hl">☁️</td><td class="hl">🌧️</td><td class="hl">🌧️</td><td class="hl">☁️</td></tr>
+        <tr><td>降水確率</td><td>0%</td><td>0%</td><td>10%</td><td class="hl">30%</td><td class="hl">60%</td><td class="hl">60%</td><td class="hl">30%</td></tr>
+      </table>
+    </div>
+    <p>帰りに傘がいるかどうかは、子ども自身が予報を見て判断します。</p>
+    <div class="radar"><span class="pin">📍</span><span class="cap">雨雲レーダー（イメージ）</span></div>
+    <p>雨雲レーダーはアニメーションで、これから雨が来るかどうかも見られます。週間予報つきです。</p>
+  </div>
+
+  <!-- どくしょ -->
+  <button class="menu-btn m-books" onclick="togglePanel('p-books')">📖 どくしょ
+    <span class="small">本棚と 読書マラソン</span>
+  </button>
+  <div class="panel" id="p-books">
+    <h2>📖 どくしょ</h2>
+    <p>青空文庫などの作品を、ふりがなつきで読める本棚です（75冊）。読み終わると「きろく」に自動で残ります。</p>
+    <div class="shelf">
+      <div class="shelf-name">むかしばなし・せかいのお話</div>
+      <div class="book-list"><span class="book-chip">ももたろう</span><span class="book-chip">赤ずきん</span><span class="book-chip">マッチ売りの少女</span></div>
+    </div>
+    <div class="shelf">
+      <div class="shelf-name">チャレンジ ★★★</div>
+      <div class="book-list"><span class="book-chip">ごんぎつね</span><span class="book-chip">走れメロス</span><span class="book-chip">銀河鉄道の夜</span></div>
+    </div>
+    <div class="shelf">
+      <div class="shelf-name">超チャレンジ ★★★★</div>
+      <div class="book-list"><span class="book-chip">怪人二十面相</span><span class="book-chip">宝島</span><span class="book-chip">ガリバー旅行記</span></div>
+    </div>
+    <div class="marathon">
+      <div><strong>🏃 読書マラソン</strong>（たろう）</div>
+      <div class="route">読んだ文字数が距離になる、世界一周すごろく。静岡→名古屋→京都→…→博多→沖縄→東京→ハワイ→…→静岡ゴール（100万字）</div>
+      <div class="mbar"><div style="width:42%;"></div></div>
+      <p style="margin:6px 0 0;">42,000字：博多を出発！次は長崎（50,000字）</p>
+    </div>
   </div>
 
   <!-- ドリルランド -->
@@ -177,7 +337,7 @@
   </button>
   <div class="panel" id="p-drills">
     <h2>📚 ドリルランド（サンプル問題）</h2>
-    <p>1回10問のドリルです。ためしに 3問 やってみてください。</p>
+    <p>教科別ドリルは1回10問。自分の学年以上のレベルで良い点を取ると、ご褒美のガチャチケットが貯まります。「とどうふけんドリル」や都道府県パズルもあります。ためしに3問やってみてください。</p>
 
     <div class="q">
       <div class="qtitle">かんじ</div>
@@ -216,26 +376,6 @@
     </div>
   </div>
 
-  <!-- あそびコーナー -->
-  <button class="menu-btn m-play" onclick="togglePanel('p-play')">🎮 あそびコーナー
-    <span class="small">ゲームと クイズで あそぼう（1日40分まで）</span>
-  </button>
-  <div class="panel" id="p-play">
-    <h2>🎮 あそびコーナー</h2>
-    <div class="game-list">
-      <span class="game-chip">🎵 リズムタップ</span>
-      <span class="game-chip">🧱 ブロックくずし</span>
-      <span class="game-chip">⚫ 五目並べ</span>
-      <span class="game-chip">🔄 リバーシ</span>
-      <span class="game-chip">🐦 ことりパズル</span>
-      <span class="game-chip">❓ とりクイズ</span>
-    </div>
-    <p style="margin-top:14px;">きょう あそんだ時間</p>
-    <div class="timebar"><div></div></div>
-    <p class="time-label">25分 / 40分（あと 15分）　※表示例です</p>
-    <p>1日の上限は 40分。もっと遊びたいときは、おうちの人の 許可が 必要です。</p>
-  </div>
-
   <!-- バード -->
   <button class="menu-btn m-bird" onclick="togglePanel('p-bird')">🐦 バード
     <span class="small">がんばると たまる 家庭内通貨</span>
@@ -254,9 +394,64 @@
     <ul class="task-list">
       <li>🌅 朝の したくを 自分で … 1バード</li>
       <li>🏃 ランニング … 5バード</li>
-      <li>🌙 ねる時間より 早く 寝室へ … 早いほど ボーナス（おくれると マイナス）</li>
+      <li>🍳 夕食を つくる … 10バード</li>
+      <li>🌙 ねる時間より 早く 寝室へ … 1分早いごとに +1（おくれると マイナス）</li>
     </ul>
-    <p>子どもは「申請」するだけ。おうちの人が 確認してから 残高に 入ります。たまったバードは、決めた ルールで お小遣いに 換金できます。</p>
+    <p>子どもは、その日にできた数を数えて「申請」するだけ。おうちの人が確認（承認）してから残高に入ります。週1回、決めた分だけお小遣いに換金できて、日曜日には利子もつきます。</p>
+  </div>
+
+  <!-- ラジオ -->
+  <button class="menu-btn m-radio" onclick="togglePanel('p-radio')">📻 ラジオ
+    <span class="small">NHKの番組を すぐ聞ける</span>
+  </button>
+  <div class="panel" id="p-radio">
+    <h2>📻 ラジオ</h2>
+    <p>開いたらすぐ番組一覧が出て、タップで聞けます（実物はNHKの聞き逃し配信とつながっています）。</p>
+    <div class="prog"><span class="play">▶️</span><span>やさしいことばニュース</span><span class="len">約10分</span></div>
+    <div class="prog"><span class="play">▶️</span><span>ラジオ体操</span><span class="len">約13分</span></div>
+    <div class="prog"><span class="play">▶️</span><span>みんなのうた</span><span class="len">約5分</span></div>
+    <div class="prog"><span class="play">▶️</span><span>山カフェ</span><span class="len">約40分</span></div>
+  </div>
+
+  <!-- ポッドキャスト -->
+  <button class="menu-btn m-podcast" onclick="togglePanel('p-podcast')">🎧 ポッドキャスト
+    <span class="small">鳥の番組と 落語</span>
+  </button>
+  <div class="panel" id="p-podcast">
+    <h2>🎧 ポッドキャスト</h2>
+    <div class="prog pod"><span class="play">▶️</span><span>朝の小鳥（野鳥の声とお話）</span><span class="len">約15分</span></div>
+    <div class="prog pod"><span class="play">▶️</span><span>ちっちの古典落語</span><span class="len">約20分</span></div>
+    <p>子ども向けに選んだ番組だけを並べています。</p>
+  </div>
+
+  <!-- おさいふ -->
+  <button class="menu-btn m-wallet" onclick="togglePanel('p-wallet')">👛 おさいふ
+    <span class="small">じぶんの 資産を 見てみよう</span>
+  </button>
+  <div class="panel" id="p-wallet">
+    <h2>👛 おさいふ</h2>
+    <div class="balance-row">
+      <div class="balance" style="background:linear-gradient(180deg,#3cb371,#2e9e5b);">
+        たろう<br><span class="num">152,300</span> <span class="unit">円</span>
+      </div>
+      <div class="balance" style="background:linear-gradient(180deg,#f78fb8,#f27bab);">
+        はなこ<br><span class="num">148,900</span> <span class="unit">円</span>
+      </div>
+    </div>
+    <p style="margin-top:12px;">子どもたち自身の証券口座の残高を表示します。買う銘柄は子どもが自分で選びます（数字は表示例です）。</p>
+  </div>
+
+  <!-- つき -->
+  <button class="menu-btn m-tsuki" onclick="togglePanel('p-tsuki')">🌕 つき
+    <span class="small">月齢と 惑星の ページ</span>
+  </button>
+  <div class="panel" id="p-tsuki">
+    <h2>🌕 つき</h2>
+    <div class="moon">
+      <div class="face">🌖</div>
+      <div class="age">月齢 17.3（表示例）</div>
+      <p>次の満月・新月までの日数や、太陽のまわりを回る惑星の位置（逆行の表示つき）も見られます。</p>
+    </div>
   </div>
 
   <!-- かんさつ記録 -->
@@ -277,7 +472,73 @@
       <span class="emoji">🐤</span>
       <div><div class="name">シジュウカラ</div><div class="meta">11月27日・庭・1羽・声だけ・たろう</div></div>
     </div>
-    <p>家族みんなの 記録が 1つの 台帳に 集まります。初めての鳥を 記録すると、ドリルの ご褒美チケットも もらえます。</p>
+    <p>家族みんなの記録が1つの台帳に集まります。初めての鳥を記録すると、ドリルのご褒美チケットももらえます。</p>
+  </div>
+
+  <!-- トレランきろく -->
+  <button class="menu-btn m-trail" onclick="togglePanel('p-trail')">🏃 トレランきろく
+    <span class="small">大会の 記録を つけよう</span>
+  </button>
+  <div class="panel" id="p-trail">
+    <h2>🏃 トレランきろく</h2>
+    <div class="race">
+      <div class="rname">もりのトレイルラン大会（4km）</div>
+      <div class="rmeta">たろう・2位／はなこ・1位（学年の部）</div>
+    </div>
+    <div class="race">
+      <div class="rname">やまびこジュニアトレイル（3km）</div>
+      <div class="rmeta">たろう・3位</div>
+    </div>
+    <p>出場した大会の名前・距離・順位・ひとことメモを、自分で記録していくページです。</p>
+  </div>
+
+  <!-- レシピ -->
+  <button class="menu-btn m-recipe" onclick="togglePanel('p-recipe')">🍳 レシピ
+    <span class="small">自分で 作れる ごはん</span>
+  </button>
+  <div class="panel" id="p-recipe">
+    <h2>🍳 レシピ</h2>
+    <div class="recipe-card">
+      <div class="dish">ふわふわ卵焼き</div>
+      <ol>
+        <li>卵2個に、絹豆腐を少し入れて よく混ぜる</li>
+        <li>フライパンを熱して 油をひく</li>
+        <li>弱めの中火で、少しずつ流し入れて 巻く</li>
+      </ol>
+    </div>
+    <p>子どもが自分で料理するとき用に、大きな文字で材料と手順を表示します。開いている間は画面が消えません。動画つきのレシピもあります。</p>
+  </div>
+
+  <!-- あそびコーナー -->
+  <button class="menu-btn m-play" onclick="togglePanel('p-play')">🎮 あそびコーナー
+    <span class="small">ゲームと クイズで あそぼう（1日40分まで）</span>
+  </button>
+  <div class="panel" id="p-play">
+    <h2>🎮 あそびコーナー</h2>
+    <div class="game-list">
+      <span class="game-chip">🎵 リズムタップ</span>
+      <span class="game-chip">🧱 ブロックくずし</span>
+      <span class="game-chip">⚫ 五目並べ</span>
+      <span class="game-chip">🔄 リバーシ</span>
+      <span class="game-chip">🗾 都道府県パズル</span>
+      <span class="game-chip">🐦 しゃしんパズル</span>
+      <span class="game-chip">❓ とりクイズ</span>
+      <span class="game-chip">❓ 競輪クイズ</span>
+    </div>
+    <p style="margin-top:14px;">きょう あそんだ時間</p>
+    <div class="timebar"><div></div></div>
+    <p class="time-label">25分 / 40分（あと 15分）　※表示例です</p>
+    <p>1日の上限は40分（実際に遊んだ時間だけ数えます）。もっと遊びたいときは、その場でおうちの人の許可が必要です。</p>
+  </div>
+
+  <!-- こまったとき -->
+  <button class="menu-btn m-help" onclick="togglePanel('p-help')">🆘 こまったとき
+    <span class="small">おるすばんの やくそく</span>
+  </button>
+  <div class="panel" id="p-help">
+    <h2>🆘 こまったとき</h2>
+    <p>お留守番のときの約束ごと（避難する場所、困ったときの助けの呼び方など）を、いつでも見られるようにしてあります。</p>
+    <p>※サンプルでは、実際の内容は表示していません。</p>
   </div>
 
   <footer>
